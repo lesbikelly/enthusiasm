@@ -1,0 +1,25 @@
+[workspace]
+members = [
+    "enthusiasm-core",
+    "enthusiasm-mips32",
+    "enthusiasm-tui"
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85.1"
+authors = ["Christian Visintin <christian.visintin@veeso.dev>"]
+repository = "https://github.com/veeso/enthusiasm"
+license = "MIT"
+keywords = ["assembly", "mips", "tui", "ratatui", "emulator"]
+categories = ["emulators", "command-line-utilities"]
+
+[workspace.dependencies]
+argh = "0.1"
+color-eyre = "0.6"
+crossterm = "0.29"
+ratatui = "0.30"
+ratatui-widgets = "0.3"
+thiserror = "2"

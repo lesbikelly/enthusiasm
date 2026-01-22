@@ -1,0 +1,33 @@
+[package]
+name = "enthusiasm-tui"
+version = { workspace = true }
+authors = { workspace = true }
+edition = { workspace = true }
+rust-version = { workspace = true }
+license = { workspace = true }
+keywords = { workspace = true }
+categories = { workspace = true }
+repository = { workspace = true }
+documentation = "https://docs.rs/enthusiasm-tui/"
+description = "A TUI frontend for the EnthusiASM emulator"
+include = [
+    "src/**/*",
+    "../LICENSE",
+    "README.md",
+    "../CHANGELOG.md",
+]
+readme = "README.md"
+
+[[bin]]
+name = "enthusiasm-tui"
+path = "src/main.rs"
+
+[dependencies]
+argh = { workspace = true }
+color-eyre = { workspace = true }
+crossterm = { workspace = true }
+enthusiasm-core = { version = "0.1", path = "../enthusiasm-core" }
+enthusiasm-mips32 = { version = "0.1", path = "../enthusiasm-mips32" }
+ratatui = { workspace = true }
+ratatui-widgets = { workspace = true }
+thiserror = { workspace = true }
