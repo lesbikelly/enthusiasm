@@ -274,18 +274,14 @@ add  r0, r0, r1
         let data = u32::from_le_bytes(bytes);
         let decoded = cpu.decode(data);
 
-        match decoded {
+        assert!(matches!(
+            decoded,
             crate::mock::MockInstruction::AddImmediate {
-                dest,
-                src,
-                immediate,
-            } => {
-                assert_eq!(dest, 0);
-                assert_eq!(src, 1);
-                assert_eq!(immediate, 42);
+                dest: 0,
+                src: 1,
+                immediate: 42
             }
-            _ => panic!("Expected AddImmediate instruction"),
-        }
+        ),);
     }
 
     #[test]
