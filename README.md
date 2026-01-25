@@ -8,6 +8,7 @@
 [![conventional-commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-%23FE5196?logo=conventionalcommits&logoColor=white)](https://conventionalcommits.org)
 
 [![build-test](https://github.com/veeso/enthusiasm/actions/workflows/cargo.yml/badge.svg)](https://github.com/veeso/enthusiasm/actions/workflows/cargo.yml)
+[![Coverage Status](https://coveralls.io/repos/github/veeso/enthusiasm/badge.svg?branch=main)](https://coveralls.io/github/veeso/enthusiasm?branch=main)
 
 ## Introduction
 

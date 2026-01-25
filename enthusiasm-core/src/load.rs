@@ -76,4 +76,89 @@ addi r0, r0, 5
 addi r1, r0, 10
 add  r0, r0, r1
 "#;
+
+    #[test]
+    fn test_should_load_program_at_different_base_address() {
+        let parser = crate::mock::MockParser;
+        let mut lines = vec![];
+        for (lineno, line) in PROGRAM.lines().enumerate() {
+            let parsed = parser.parse(line, lineno).expect("program parse error");
+            for instruction in parsed.tokens {
+                lines.push(instruction);
+            }
+        }
+        let program = crate::mock::MockAssembler
+            .assemble(lines)
+            .expect("failed to assemble");
+        let mut cpu = MockCpu::default();
+
+        load_program(&mut cpu, 0x200, &program).expect("failed to load program");
+
+        // verify memory at different base
+        let memory = cpu.memory();
+        for (i, byte) in program.bytes.iter().enumerate() {
+            let addr = 0x200 + i as u32;
+            let value = memory.read8(addr).expect("failed to read memory");
+            assert_eq!(*byte, value);
+        }
+        // check program counter
+        assert_eq!(cpu.registers().program_counter(), 0x200);
+    }
+
+    #[test]
+    fn test_should_load_empty_program() {
+        let program = Program::<u32> {
+            bytes: vec![],
+            entry_point: 0,
+        };
+        let mut cpu = MockCpu::default();
+
+        load_program(&mut cpu, 0x100, &program).expect("failed to load empty program");
+
+        assert_eq!(cpu.registers().program_counter(), 0x100);
+    }
+
+    #[test]
+    fn test_should_load_program_with_nonzero_entry_point() {
+        let program = Program::<u32> {
+            bytes: vec![0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08],
+            entry_point: 4,
+        };
+        let mut cpu = MockCpu::default();
+
+        load_program(&mut cpu, 0x100, &program).expect("failed to load program");
+
+        // PC should be base + entry_point
+        assert_eq!(cpu.registers().program_counter(), 0x104);
+    }
+
+    #[test]
+    fn test_should_load_single_byte_program() {
+        let program = Program::<u32> {
+            bytes: vec![0xAB],
+            entry_point: 0,
+        };
+        let mut cpu = MockCpu::default();
+
+        load_program(&mut cpu, 0x00, &program).expect("failed to load program");
+
+        assert_eq!(cpu.memory().read8(0x00).unwrap(), 0xAB);
+        assert_eq!(cpu.registers().program_counter(), 0x00);
+    }
+
+    #[test]
+    fn test_should_load_program_at_zero_address() {
+        let program = Program::<u32> {
+            bytes: vec![0xDE, 0xAD, 0xBE, 0xEF],
+            entry_point: 0,
+        };
+        let mut cpu = MockCpu::default();
+
+        load_program(&mut cpu, 0x00, &program).expect("failed to load program");
+
+        assert_eq!(cpu.memory().read8(0x00).unwrap(), 0xDE);
+        assert_eq!(cpu.memory().read8(0x01).unwrap(), 0xAD);
+        assert_eq!(cpu.memory().read8(0x02).unwrap(), 0xBE);
+        assert_eq!(cpu.memory().read8(0x03).unwrap(), 0xEF);
+    }
 }

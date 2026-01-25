@@ -82,4 +82,125 @@ mod tests {
         let encoded = instr.encode();
         assert_eq!(encoded, [0x02, 1, 2, 5]);
     }
+
+    #[test]
+    fn test_mock_instruction_decode_add() {
+        let bytes: [u8; 4] = [0x01, 3, 4, 5];
+        let instr = MockInstruction::from(bytes);
+        match instr {
+            MockInstruction::Add { dest, src1, src2 } => {
+                assert_eq!(dest, 3);
+                assert_eq!(src1, 4);
+                assert_eq!(src2, 5);
+            }
+            _ => panic!("Expected Add instruction"),
+        }
+    }
+
+    #[test]
+    fn test_mock_instruction_decode_addi() {
+        let bytes: [u8; 4] = [0x02, 1, 2, 100];
+        let instr = MockInstruction::from(bytes);
+        match instr {
+            MockInstruction::AddImmediate {
+                dest,
+                src,
+                immediate,
+            } => {
+                assert_eq!(dest, 1);
+                assert_eq!(src, 2);
+                assert_eq!(immediate, 100);
+            }
+            _ => panic!("Expected AddImmediate instruction"),
+        }
+    }
+
+    #[test]
+    fn test_roundtrip_add() {
+        let original = MockInstruction::Add {
+            dest: 0,
+            src1: 1,
+            src2: 2,
+        };
+        let encoded = original.encode();
+        let decoded = MockInstruction::from(encoded);
+        match decoded {
+            MockInstruction::Add { dest, src1, src2 } => {
+                assert_eq!(dest, 0);
+                assert_eq!(src1, 1);
+                assert_eq!(src2, 2);
+            }
+            _ => panic!("Expected Add instruction"),
+        }
+    }
+
+    #[test]
+    fn test_roundtrip_addi() {
+        let original = MockInstruction::AddImmediate {
+            dest: 2,
+            src: 1,
+            immediate: 127,
+        };
+        let encoded = original.encode();
+        let decoded = MockInstruction::from(encoded);
+        match decoded {
+            MockInstruction::AddImmediate {
+                dest,
+                src,
+                immediate,
+            } => {
+                assert_eq!(dest, 2);
+                assert_eq!(src, 1);
+                assert_eq!(immediate, 127);
+            }
+            _ => panic!("Expected AddImmediate instruction"),
+        }
+    }
+
+    #[test]
+    #[should_panic(expected = "Unknown opcode")]
+    fn test_decode_unknown_opcode() {
+        let bytes: [u8; 4] = [0xFF, 0, 0, 0];
+        let _ = MockInstruction::from(bytes);
+    }
+
+    #[test]
+    fn test_mock_op_to_u8() {
+        assert_eq!(u8::from(MockOp::Add), 0x01);
+        assert_eq!(u8::from(MockOp::AddImmediate), 0x02);
+    }
+
+    #[test]
+    fn test_encode_add_with_same_registers() {
+        let instr = MockInstruction::Add {
+            dest: 0,
+            src1: 0,
+            src2: 0,
+        };
+        let encoded = instr.encode();
+        assert_eq!(encoded, [0x01, 0, 0, 0]);
+    }
+
+    #[test]
+    fn test_encode_addi_with_zero_immediate() {
+        let instr = MockInstruction::AddImmediate {
+            dest: 0,
+            src: 1,
+            immediate: 0,
+        };
+        let encoded = instr.encode();
+        assert_eq!(encoded, [0x02, 0, 1, 0]);
+    }
+
+    #[test]
+    fn test_encode_addi_max_byte_immediate() {
+        let instr = MockInstruction::AddImmediate {
+            dest: 0,
+            src: 0,
+            immediate: 255,
+        };
+        let encoded = instr.encode();
+        // Only low byte is encoded
+        assert_eq!(encoded[3], 255);
+    }
 }

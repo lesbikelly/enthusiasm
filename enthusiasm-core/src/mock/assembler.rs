@@ -159,4 +159,163 @@ mod tests {
         };
         assert_eq!(program.bytes, expected_instruction.encode().to_vec());
     }
+
+    #[test]
+    fn test_should_fail_on_wrong_token_count_add() {
+        let assembler = MockAssembler;
+        let parsed_instructions = vec![ParsedInstruction {
+            line: 1,
+            content: "add r0, r1".to_string(),
+            tokens: vec![
+                MockToken::Op(MockOp::Add),
+                MockToken::Register(0),
+                MockToken::Register(1),
+                // Missing third register
+            ],
+        }];
+
+        let result = assembler.assemble(parsed_instructions);
+        assert!(result.is_err());
+    }
+
+    #[test]
+    fn test_should_fail_on_wrong_token_count_addi() {
+        let assembler = MockAssembler;
+        let parsed_instructions = vec![ParsedInstruction {
+            line: 1,
+            content: "addi r0, r1".to_string(),
+            tokens: vec![
+                MockToken::Op(MockOp::AddImmediate),
+                MockToken::Register(0),
+                MockToken::Register(1),
+                // Missing immediate
+            ],
+        }];
+
+        let result = assembler.assemble(parsed_instructions);
+        assert!(result.is_err());
+    }
+
+    #[test]
+    fn test_should_fail_on_wrong_token_type_add() {
+        let assembler = MockAssembler;
+        let parsed_instructions = vec![ParsedInstruction {
+            line: 1,
+            content: "add r0, r1, 5".to_string(),
+            tokens: vec![
+                MockToken::Op(MockOp::Add),
+                MockToken::Register(0),
+                MockToken::Register(1),
+                MockToken::Immediate(5), // Should be register, not immediate
+            ],
+        }];
+
+        let result = assembler.assemble(parsed_instructions);
+        assert!(result.is_err());
+    }
+
+    #[test]
+    fn test_should_fail_on_wrong_token_type_addi() {
+        let assembler = MockAssembler;
+        let parsed_instructions = vec![ParsedInstruction {
+            line: 1,
+            content: "addi r0, r1, r2".to_string(),
+            tokens: vec![
+                MockToken::Op(MockOp::AddImmediate),
+                MockToken::Register(0),
+                MockToken::Register(1),
+                MockToken::Register(2), // Should be immediate, not register
+            ],
+        }];
+
+        let result = assembler.assemble(parsed_instructions);
+        assert!(result.is_err());
+    }
+
+    #[test]
+    fn test_should_fail_on_non_op_first_token() {
+        let assembler = MockAssembler;
+        let parsed_instructions = vec![ParsedInstruction {
+            line: 1,
+            content: "r0 r1 r2".to_string(),
+            tokens: vec![
+                MockToken::Register(0), // First token should be Op
+                MockToken::Register(1),
+                MockToken::Register(2),
+            ],
+        }];
+
+        let result = assembler.assemble(parsed_instructions);
+        assert!(result.is_err());
+    }
+
+    #[test]
+    fn test_should_assemble_empty_program() {
+        let assembler = MockAssembler;
+        let parsed_instructions: Vec<ParsedInstruction<MockToken>> = vec![];
+
+        let program = assembler
+            .assemble(parsed_instructions)
+            .expect("Could not assemble empty program");
+        assert!(program.bytes.is_empty());
+        assert_eq!(program.entry_point, 0);
+    }
+
+    #[test]
+    fn test_should_assemble_multiple_instructions() {
+        let assembler = MockAssembler;
+        let parsed_instructions = vec![
+            ParsedInstruction {
+                line: 1,
+                content: "add r0, r1, r0".to_string(),
+                tokens: vec![
+                    MockToken::Op(MockOp::Add),
+                    MockToken::Register(0),
+                    MockToken::Register(1),
+                    MockToken::Register(0),
+                ],
+            },
+            ParsedInstruction {
+                line: 2,
+                content: "addi r0, r0, 10".to_string(),
+                tokens: vec![
+                    MockToken::Op(MockOp::AddImmediate),
+                    MockToken::Register(0),
+                    MockToken::Register(0),
+                    MockToken::Immediate(10),
+                ],
+            },
+        ];
+
+        let program = assembler
+            .assemble(parsed_instructions)
+            .expect("Could not assemble");
+        // Each instruction is 4 bytes
+        assert_eq!(program.bytes.len(), 8);
+    }
+
+    #[test]
+    fn test_should_assemble_addi_with_negative_immediate() {
+        let assembler = MockAssembler;
+        let parsed_instructions = vec![ParsedInstruction {
+            line: 1,
+            content: "addi r0, r1, -5".to_string(),
+            tokens: vec![
+                MockToken::Op(MockOp::AddImmediate),
+                MockToken::Register(0),
+                MockToken::Register(1),
+                MockToken::Immediate(-5),
+            ],
+        }];
+
+        let program = assembler
+            .assemble(parsed_instructions)
+            .expect("Could not assemble");
+        let expected_instruction = MockInstruction::AddImmediate {
+            dest: 0,
+            src: 1,
+            immediate: -5,
+        };
+        assert_eq!(program.bytes, expected_instruction.encode().to_vec());
+    }
 }

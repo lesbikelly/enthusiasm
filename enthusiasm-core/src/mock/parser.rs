@@ -223,4 +223,148 @@ mod tests {
         let result = parser.parse(line, 1);
         assert!(result.is_err());
     }
+
+    #[test]
+    fn test_should_parse_empty_line() {
+        let parser = MockParser;
+        let parsed = parser.parse("", 0).unwrap();
+        assert!(parsed.tokens.is_empty());
+    }
+
+    #[test]
+    fn test_should_parse_whitespace_only_line() {
+        let parser = MockParser;
+        let parsed = parser.parse("   \t  ", 0).unwrap();
+        assert!(parsed.tokens.is_empty());
+    }
+
+    #[test]
+    fn test_should_parse_comment_line() {
+        let parser = MockParser;
+        let parsed = parser.parse("# this is a comment", 0).unwrap();
+        assert!(parsed.tokens.is_empty());
+    }
+
+    #[test]
+    fn test_should_fail_on_invalid_register_add() {
+        let parser = MockParser;
+        let result = parser.parse("add r99, r0, r1", 1);
+        assert!(result.is_err());
+    }
+
+    #[test]
+    fn test_should_fail_on_invalid_register_addi() {
+        let parser = MockParser;
+        let result = parser.parse("addi r0, invalid, 5", 1);
+        assert!(result.is_err());
+    }
+
+    #[test]
+    fn test_should_fail_on_missing_operand_add() {
+        let parser = MockParser;
+        let result = parser.parse("add r0, r1", 1);
+        assert!(result.is_err());
+    }
+
+    #[test]
+    fn test_should_fail_on_missing_operand_addi() {
+        let parser = MockParser;
+        let result = parser.parse("addi r0, r1", 1);
+        assert!(result.is_err());
+    }
+
+    #[test]
+    fn test_should_fail_on_extra_operand_add() {
+        let parser = MockParser;
+        let result = parser.parse("add r0, r1, r0, r1", 1);
+        assert!(result.is_err());
+    }
+
+    #[test]
+    fn test_should_fail_on_extra_operand_addi() {
+        let parser = MockParser;
+        let result = parser.parse("addi r0, r1, 5, extra", 1);
+        assert!(result.is_err());
+    }
+
+    #[test]
+    fn test_should_fail_on_invalid_immediate() {
+        let parser = MockParser;
+        let result = parser.parse("addi r0, r1, notanumber", 1);
+        assert!(result.is_err());
+    }
+
+    #[test]
+    fn test_should_parse_negative_immediate() {
+        let parser = MockParser;
+        let parsed = parser.parse("addi r0, r1, -10", 1).unwrap();
+        assert_eq!(parsed.tokens.len(), 1);
+        let instruction = &parsed.tokens[0];
+        assert!(matches!(instruction.tokens[3], MockToken::Immediate(-10)));
+    }
+
+    #[test]
+    fn test_should_parse_pc_register() {
+        let parser = MockParser;
+        let parsed = parser.parse("add pc, r0, r1", 1).unwrap();
+        assert_eq!(parsed.tokens.len(), 1);
+        let instruction = &parsed.tokens[0];
+        assert!(matches!(instruction.tokens[1], MockToken::Register(PC)));
+    }
+
+    #[test]
+    fn test_should_fail_add_with_no_arguments() {
+        let parser = MockParser;
+        let result = parser.parse("add", 1);
+        assert!(result.is_err());
+    }
+
+    #[test]
+    fn test_should_fail_addi_with_no_arguments() {
+        let parser = MockParser;
+        let result = parser.parse("addi", 1);
+        assert!(result.is_err());
+    }
+
+    #[test]
+    fn test_should_parse_with_extra_whitespace() {
+        let parser = MockParser;
+        let parsed = parser.parse("  add   r0,   r1,   r0  ", 1).unwrap();
+        assert_eq!(parsed.tokens.len(), 1);
+    }
+
+    #[test]
+    fn test_should_preserve_line_number() {
+        let parser = MockParser;
+        let parsed = parser.parse("add r0, r1, r0", 42).unwrap();
+        assert_eq!(parsed.line, 42);
+        assert_eq!(parsed.tokens[0].line, 42);
+    }
+
+    #[test]
+    fn test_should_parse_max_positive_immediate() {
+        let parser = MockParser;
+        let parsed = parser.parse("addi r0, r1, 32767", 1).unwrap();
+        assert!(matches!(
+            parsed.tokens[0].tokens[3],
+            MockToken::Immediate(32767)
+        ));
+    }
+
+    #[test]
+    fn test_should_parse_min_negative_immediate() {
+        let parser = MockParser;
+        let parsed = parser.parse("addi r0, r1, -32768", 1).unwrap();
+        assert!(matches!(
+            parsed.tokens[0].tokens[3],
+            MockToken::Immediate(-32768)
+        ));
+    }
+
+    #[test]
+    fn test_should_fail_on_immediate_overflow() {
+        let parser = MockParser;
+        let result = parser.parse("addi r0, r1, 99999", 1);
+        assert!(result.is_err());
+    }
 }
