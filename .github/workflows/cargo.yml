@@ -20,5 +20,9 @@ jobs:
         run: cargo build
       - name: Run tests
         run: just test_all
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: nightly
+          components: rustfmt, clippy
       - name: Check code
         run: just check_code
