@@ -11,15 +11,19 @@
 
 ## Introduction
 
-EnthusiASM is a Rust-based project aimed at exploring low-level programming, CPU architectures, and assembly language
-through a practical and interactive approach.
+EnthusiASM is a Rust-based framework for exploring CPU architectures and assembly language through a clear, observable,
+and interactive execution model.
 
-The project is built around a modular, multi-architecture assembly emulator designed as a reusable library, paired with
-a terminal-based visual interface (**TUI**) for writing and executing assembly code, stepping through instructions, and
-inspecting registers and memory.
+At its core, EnthusiASM provides a modular, multi-architecture assembly emulator designed as a reusable library. CPU
+architectures are implemented as independent components, making it possible to experiment with different instruction
+sets, execution models, and design choices without changing the surrounding tooling.
 
-EnthusiASM is not focused on performance or full system emulation. Instead, its goal is clarity, correctness, and
-educational value: making CPU behavior observable, debuggable, and easy to reason about.
+On top of the core library, EnthusiASM offers a terminal-based visual interface (**TUI**) that allows users to write and
+execute assembly code, step through instructions, and inspect registers and memory in real time.
+
+EnthusiASM is not a high-performance emulator, nor a full system simulator. Its primary goal is educational clarity:
+making CPU behavior explicit, debuggable, and easy to reason about, both for learning low-level programming and for
+experimenting with CPU and ISA design.
 
 ## Crates
 

@@ -11,9 +11,12 @@ repository = { workspace = true }
 documentation = "https://docs.rs/enthusiasm-core/"
 description = "Core library for the EnthusiASM emulator"
 include = [
-    "src/**/*",
-    "../LICENSE",
-    "README.md",
-    "../CHANGELOG.md",
+  "src/**/*",
+  "../LICENSE",
+  "README.md",
+  "../CHANGELOG.md",
 ]
 readme = "README.md"
+
+[dependencies]
+thiserror = { workspace = true }
