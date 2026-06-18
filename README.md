@@ -1,14 +1,10 @@
 # EnthusiASM
 
-[![license-mit](https://img.shields.io/crates/l/enthusiasm-core.svg)](https://opensource.org/licenses/MIT)
-[![repo-stars](https://img.shields.io/github/stars/veeso/enthusiasm?style=flat)](https://github.com/veeso/enthusiasm/stargazers)
-[![downloads](https://img.shields.io/crates/d/enthusiasm-core.svg)](https://crates.io/crates/enthusiasm-core)
-[![latest-version](https://img.shields.io/crates/v/enthusiasm-core.svg)](https://crates.io/crates/enthusiasm-core)
-[![ko-fi](https://img.shields.io/badge/donate-ko--fi-red)](https://ko-fi.com/veeso)
+[![license-mit](https://img.shields.io/badge/license-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+[![repo-stars](https://img.shields.io/github/stars/lesbikelly/enthusiasm?style=flat)](https://github.com/lesbikelly/enthusiasm/stargazers)
 [![conventional-commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-%23FE5196?logo=conventionalcommits&logoColor=white)](https://conventionalcommits.org)
 
-[![build-test](https://github.com/veeso/enthusiasm/actions/workflows/cargo.yml/badge.svg)](https://github.com/veeso/enthusiasm/actions/workflows/cargo.yml)
-[![Coverage Status](https://coveralls.io/repos/github/veeso/enthusiasm/badge.svg?branch=main)](https://coveralls.io/github/veeso/enthusiasm?branch=main)
+[![build-test](https://github.com/lesbikelly/enthusiasm/actions/workflows/cargo.yml/badge.svg)](https://github.com/lesbikelly/enthusiasm/actions/workflows/cargo.yml)
 
 ## Introduction
 
@@ -33,22 +29,11 @@ user to implement custom frontends, and to decide which architectures to include
 
 - `enthusiasm-core`: The core library providing the assembly emulation framework, CPU abstractions, memory models, and
   instruction decoding/execution logic.
-
-  [![downloads](https://img.shields.io/crates/d/enthusiasm-core.svg)](https://crates.io/crates/enthusiasm-core)
-  [![latest-version](https://img.shields.io/crates/v/enthusiasm-core.svg)](https://crates.io/crates/enthusiasm-core)
-
 - `enthusiasm-mips32`: An implementation of the MIPS32 architecture for the emulator, including instruction decoding and
   execution.
-
-  [![downloads](https://img.shields.io/crates/d/enthusiasm-mips32.svg)](https://crates.io/crates/enthusiasm-mips32)
-  [![latest-version](https://img.shields.io/crates/v/enthusiasm-mips32.svg)](https://crates.io/crates/enthusiasm-mips32)
-
 - `enthusiasm-tui`: A terminal-based user interface based on [ratatui](https://github.com/ratatui/ratatui) for
   interacting with the emulator, writing assembly code, stepping through code, inspecting CPU state, and visualizing
   memory.
-
-  [![downloads](https://img.shields.io/crates/d/enthusiasm-tui.svg)](https://crates.io/crates/enthusiasm-tui)
-  [![latest-version](https://img.shields.io/crates/v/enthusiasm-tui.svg)](https://crates.io/crates/enthusiasm-tui)
 
 ## License
 

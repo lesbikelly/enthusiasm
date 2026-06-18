@@ -28,7 +28,7 @@
 //! 5. Implement a [`Parser`](crate::prelude::InstructionParser) that can read assembly lines and convert them into tokens that can be assembled.
 //! 6. Define an [`Assembler`](crate::prelude::Assembler) for the parsed tokens to assemble them into machine code. (e.g. I/R/J formats on MIPS).
 //!
-//! You can find a complete guide and example on [the EnthusiASM GitHub documentation](https://veeso.github.io/enthusiasm/docs/new-arch.html).
+//! You can find a complete guide and example on [the EnthusiASM GitHub documentation](https://github.com/lesbikelly/enthusiasm/blob/main/docs/new-arch.md).
 //!
 //! ## Executing Assembly Code
 //!

@@ -10,11 +10,12 @@ resolver = "2"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.88.0"
-authors = ["Christian Visintin <christian.visintin@veeso.dev>"]
-repository = "https://github.com/veeso/enthusiasm"
+authors = ["Lesbi Kelly <lesbikelly@pm.me>"]
+repository = "https://github.com/lesbikelly/enthusiasm"
 license = "MIT"
 keywords = ["assembly", "mips", "tui", "ratatui", "emulator"]
 categories = ["emulators", "command-line-utilities"]
+publish = false
 
 [workspace.dependencies]
 argh = "0.1"
